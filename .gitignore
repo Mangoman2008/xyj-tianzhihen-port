@@ -1,0 +1,11 @@
+# 游戏资源一律不入库
+*.dat
+*.tsw
+*.lmf
+*.bik
+*.BIK
+*.Ani
+*.sav
+game/
+Music/
+video/
