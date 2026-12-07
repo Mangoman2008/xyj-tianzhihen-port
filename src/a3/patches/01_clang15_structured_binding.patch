@@ -1,0 +1,18 @@
+diff --git a/src/platform/host_settings.cpp b/src/platform/host_settings.cpp
+index 8ef6c6d..b5cb9c6 100644
+--- a/src/platform/host_settings.cpp
++++ b/src/platform/host_settings.cpp
+@@ -94,8 +94,12 @@ public:
+     template <SettingTable T>
+     void Table(const toml::table& table, const std::string& name, T& out)
+     {
+-        for (const auto& [key, node] : table)
++        for (const auto& entry : table)
+         {
++            // a3 port: clang 15 (HarmonyOS BiSheng) cannot capture a structured binding in a lambda
++            // (C++20 P1091 is a clang 16 feature), so bind the pair by name instead.
++            const auto& key = entry.first;
++            const auto& node = entry.second;
+             bool known = false;
+             std::apply(
+                 [&](const auto&... field)

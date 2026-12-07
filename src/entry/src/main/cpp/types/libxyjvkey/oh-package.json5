@@ -1,0 +1,6 @@
+{
+  "name": "libxyjvkey.so",
+  "types": "./Index.d.ts",
+  "version": "1.0.0",
+  "description": "Virtual key injection (SDL_PushEvent) for the on-screen gamepad."
+}

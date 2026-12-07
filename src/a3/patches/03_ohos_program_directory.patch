@@ -1,0 +1,40 @@
+diff --git a/src/platform/log_file.cpp b/src/platform/log_file.cpp
+index 14d7926..6a6ea13 100644
+--- a/src/platform/log_file.cpp
++++ b/src/platform/log_file.cpp
+@@ -10,6 +10,11 @@
+ 
+ #include <SDL3/SDL.h>
+ 
++#if defined(__OHOS__)
++// a3 port: the HarmonyOS SDK's ability runtime, for the application's files directory.
++#include <AbilityKit/ability_runtime/application_context.h>
++#endif
++
+ #include "core/log.h"
+ #include "core/types.h"
+ #include "platform/system_info.h"
+@@ -106,6 +111,23 @@ void Terminated()
+ 
+ std::filesystem::path ProgramDirectory()
+ {
++#if defined(__OHOS__)
++    // a3 port: on HarmonyOS SDL_GetBasePath() is "assets://" (a rawfile URI, not a filesystem path), and a native
++    // library has no directory of its own to write settings or logs into. The application's sandbox files directory
++    // is the one writable place, and the game data is installed under it (game/MAINDIR/swd3e).
++    char buffer[4096] = {0};
++    int32_t length = 0;
++
++    if (OH_AbilityRuntime_ApplicationContextGetFilesDir(
++            buffer,
++            static_cast<int32_t>(sizeof(buffer)),
++            &length
++        ) == ABILITY_RUNTIME_ERROR_CODE_NO_ERROR)
++    {
++        return std::filesystem::path(buffer);
++    }
++#endif
++
+     const char* base = SDL_GetBasePath();
+ 
+     if (base == nullptr)

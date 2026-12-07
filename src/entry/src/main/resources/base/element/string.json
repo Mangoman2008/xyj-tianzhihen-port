@@ -1,0 +1,16 @@
+{
+  "string": [
+    {
+      "name": "module_desc",
+      "value": "天之痕 HarmonyOS 移植主模块"
+    },
+    {
+      "name": "EntryAbility_desc",
+      "value": "轩辕剑叁外传·天之痕（自研引擎移植）"
+    },
+    {
+      "name": "EntryAbility_label",
+      "value": "軒轅劍參外傳·天之痕"
+    }
+  ]
+}

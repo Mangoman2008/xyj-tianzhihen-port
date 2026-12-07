@@ -1,0 +1,17 @@
+{
+ "shots": [
+  "/storage/Users/currentUser/WorkBuddy/xyj_all/tools/qa/shots/t5_p1.jpg",
+  "/storage/Users/currentUser/WorkBuddy/xyj_all/tools/qa/shots/t5_p2.jpg",
+  "/storage/Users/currentUser/WorkBuddy/xyj_all/tools/qa/shots/t5_p3.jpg"
+ ],
+ "crops": [
+  "/storage/Users/currentUser/WorkBuddy/xyj_all/tools/qa/shots/t5_p1_text.png",
+  "/storage/Users/currentUser/WorkBuddy/xyj_all/tools/qa/shots/t5_p2_text.png",
+  "/storage/Users/currentUser/WorkBuddy/xyj_all/tools/qa/shots/t5_p3_text.png"
+ ],
+ "ocr": [
+  "乱啊······",
+  "婆婆，請問您一下，您知道雷夏澤這個地方嗎？",
+  "雷夏泽？"
+ ]
+}

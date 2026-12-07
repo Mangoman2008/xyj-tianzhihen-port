@@ -1,0 +1,93 @@
+{
+ "8": {
+  "want": 1,
+  "drawn": 1,
+  "skipped": 0,
+  "missing": 0,
+  "log": "mapscene: npc map=8 drawn=1 skipped=0 (立绘/大图) missing=0 (图集缺 seq)",
+  "ok": true,
+  "shot": "/storage/Users/currentUser/WorkBuddy/xyj_all/tools/qa/shots/npc_m8.jpg"
+ },
+ "10": {
+  "want": 11,
+  "drawn": 8,
+  "skipped": 3,
+  "missing": 0,
+  "log": "mapscene: npc map=10 drawn=8 skipped=3 (立绘/大图) missing=0 (图集缺 seq)",
+  "ok": true,
+  "shot": "/storage/Users/currentUser/WorkBuddy/xyj_all/tools/qa/shots/npc_m10.jpg"
+ },
+ "12": {
+  "want": 2,
+  "drawn": 2,
+  "skipped": 0,
+  "missing": 0,
+  "log": "mapscene: npc map=12 drawn=2 skipped=0 (立绘/大图) missing=0 (图集缺 seq)",
+  "ok": true,
+  "shot": "/storage/Users/currentUser/WorkBuddy/xyj_all/tools/qa/shots/npc_m12.jpg"
+ },
+ "16": {
+  "want": 18,
+  "drawn": 16,
+  "skipped": 2,
+  "missing": 0,
+  "log": "mapscene: npc map=16 drawn=16 skipped=2 (立绘/大图) missing=0 (图集缺 seq)",
+  "ok": true
+ },
+ "23": {
+  "want": 1,
+  "drawn": 1,
+  "skipped": 0,
+  "missing": 0,
+  "log": "mapscene: npc map=23 drawn=1 skipped=0 (立绘/大图) missing=0 (图集缺 seq)",
+  "ok": true
+ },
+ "24": {
+  "want": 0,
+  "drawn": 0,
+  "skipped": 0,
+  "missing": 0,
+  "log": "mapscene: npc map=24 drawn=0 skipped=0 (立绘/大图) missing=0 (图集缺 seq)",
+  "ok": true
+ },
+ "28": {
+  "want": 1,
+  "drawn": 1,
+  "skipped": 0,
+  "missing": 0,
+  "log": "mapscene: npc map=28 drawn=1 skipped=0 (立绘/大图) missing=0 (图集缺 seq)",
+  "ok": true
+ },
+ "45": {
+  "want": 4,
+  "drawn": 4,
+  "skipped": 0,
+  "missing": 0,
+  "log": "mapscene: npc map=45 drawn=4 skipped=0 (立绘/大图) missing=0 (图集缺 seq)",
+  "ok": true
+ },
+ "91": {
+  "want": 1,
+  "drawn": 1,
+  "skipped": 0,
+  "missing": 0,
+  "log": "mapscene: npc map=91 drawn=1 skipped=0 (立绘/大图) missing=0 (图集缺 seq)",
+  "ok": true
+ },
+ "177": {
+  "want": 7,
+  "drawn": 6,
+  "skipped": 0,
+  "missing": 1,
+  "log": "mapscene: npc map=177 drawn=6 skipped=0 (立绘/大图) missing=1 (图集缺 seq)",
+  "ok": true
+ },
+ "269": {
+  "want": 18,
+  "drawn": 17,
+  "skipped": 1,
+  "missing": 0,
+  "log": "mapscene: npc map=269 drawn=17 skipped=1 (立绘/大图) missing=0 (图集缺 seq)",
+  "ok": true
+ }
+}

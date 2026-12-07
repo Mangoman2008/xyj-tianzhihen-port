@@ -1,0 +1,117 @@
+{
+ "probe": [
+  {
+   "dir": "S",
+   "before": null,
+   "after": {
+    "px": 720.0,
+    "py": 592.0,
+    "dir": "S",
+    "moving": 0,
+    "walkTo": 0
+   },
+   "blocked": [
+    "mapscene: walk blocked at (720,592)"
+   ],
+   "shot": "/storage/Users/currentUser/WorkBuddy/xyj_all/tools/qa/shots/t2_S.jpg"
+  }
+ ],
+ "boundary": [
+  {
+   "dir": "south",
+   "axis": "py",
+   "limit": 956.0,
+   "seq": [
+    [
+     720.0,
+     592.0,
+     "S"
+    ],
+    [
+     720.0,
+     592.0,
+     "S"
+    ],
+    [
+     720.0,
+     592.0,
+     "S"
+    ]
+   ],
+   "shot": "/storage/Users/currentUser/WorkBuddy/xyj_all/tools/qa/shots/t3_south.jpg",
+   "reached": false
+  },
+  {
+   "dir": "west",
+   "axis": "px",
+   "limit": 12.0,
+   "seq": [
+    [
+     453.0,
+     795.0,
+     "SW"
+    ],
+    [
+     71.0,
+     956.0,
+     "SW"
+    ],
+    [
+     12.0,
+     956.0,
+     "SW"
+    ]
+   ],
+   "shot": "/storage/Users/currentUser/WorkBuddy/xyj_all/tools/qa/shots/t3_west.jpg",
+   "reached": true
+  },
+  {
+   "dir": "north",
+   "axis": "py",
+   "limit": 8.0,
+   "seq": [
+    [
+     12.0,
+     956.0,
+     "W"
+    ],
+    [
+     12.0,
+     956.0,
+     "W"
+    ],
+    [
+     12.0,
+     956.0,
+     "W"
+    ]
+   ],
+   "shot": "/storage/Users/currentUser/WorkBuddy/xyj_all/tools/qa/shots/t3_north.jpg",
+   "reached": false
+  },
+  {
+   "dir": "east",
+   "axis": "px",
+   "limit": 1268.0,
+   "seq": [
+    [
+     12.0,
+     956.0,
+     "W"
+    ],
+    [
+     12.0,
+     956.0,
+     "W"
+    ],
+    [
+     12.0,
+     956.0,
+     "W"
+    ]
+   ],
+   "shot": "/storage/Users/currentUser/WorkBuddy/xyj_all/tools/qa/shots/t3_east.jpg",
+   "reached": false
+  }
+ ]
+}

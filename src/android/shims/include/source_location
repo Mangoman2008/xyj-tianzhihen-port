@@ -1,0 +1,54 @@
+// <source_location> —— HarmonyOS SDK(libcxx-ohos 15.0.4) 缺这个头文件。
+//
+// 现象：SDK 的 include/c++/v1/version 里写着 __cpp_lib_source_location 201907L，
+//       但 include/c++/v1/source_location 文件根本不存在，任何 #include <source_location> 都
+//       fatal error: 'source_location' file not found。
+// 处理：本目录以 -I 的方式排在 clang 内置的 libc++ 之前，用这个最小实现顶上。
+//       实现依据 libc++ 自己的做法：__builtin_source_location() 返回 std::source_location::__impl*，
+//       故 __impl 的字段名与顺序必须与 libc++ 一致（_M_file_name, _M_function_name, _M_line, _M_column）。
+//
+// 只补这一个头；其余 libc++ 头仍用 SDK 自带的。
+
+#ifndef _LIBCPP_SOURCE_LOCATION
+#define _LIBCPP_SOURCE_LOCATION
+
+#include <cstdint>
+
+#if _LIBCPP_STD_VER >= 20 || __cplusplus >= 202002L
+
+namespace std
+{
+
+struct source_location
+{
+    struct __impl
+    {
+        const char* _M_file_name;
+        const char* _M_function_name;
+        unsigned int _M_line;
+        unsigned int _M_column;
+    };
+
+    constexpr source_location() noexcept : __ptr(nullptr) {}
+    constexpr source_location(const __impl* __p) noexcept : __ptr(__p) {}
+
+    // clang 的 builtin 在 std::source_location 里找名为 __impl 的结构体，字段顺序必须一致。
+    static consteval source_location current() noexcept
+    {
+        return source_location(__builtin_source_location());
+    }
+
+    constexpr uint_least32_t line() const noexcept { return __ptr ? __ptr->_M_line : 0; }
+    constexpr uint_least32_t column() const noexcept { return __ptr ? __ptr->_M_column : 0; }
+    constexpr const char* file_name() const noexcept { return __ptr ? __ptr->_M_file_name : ""; }
+    constexpr const char* function_name() const noexcept { return __ptr ? __ptr->_M_function_name : ""; }
+
+private:
+    const __impl* __ptr;
+};
+
+}  // namespace std
+
+#endif  // _LIBCPP_STD_VER >= 20
+
+#endif  // _LIBCPP_SOURCE_LOCATION

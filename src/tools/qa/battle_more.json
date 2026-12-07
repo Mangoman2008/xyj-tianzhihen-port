@@ -1,0 +1,111 @@
+{
+ "flee": {
+  "tries": 4,
+  "logs": [
+   "battle: 逃跑失败！",
+   "battle: 鱷魚 攻击 造成 33 伤害",
+   "battle: 攻击 鱷魚 造成 89 伤害",
+   "battle: 鱷魚 攻击 造成 33 伤害",
+   "battle: 攻击 鱷魚 造成 91 伤害",
+   "battle: 鱷魚 被击败",
+   "battle: 战斗胜利！",
+   "battle: 成功逃离战斗"
+  ],
+  "ok": true,
+  "shot": "/storage/Users/currentUser/WorkBuddy/xyj_all/tools/qa/shots/b_flee_ok.jpg",
+  "back_to_map": true
+ },
+ "defeat": {
+  "logs": [
+   "battle: 摆出防御姿态",
+   "battle: 飛頭蠻 攻击 造成 26 伤害",
+   "battle: 蛇 攻击 造成 136 伤害",
+   "battle: 摆出防御姿态",
+   "battle: 飛頭蠻 会心一击 造成 37 伤害",
+   "battle: 蛇 攻击 造成 135 伤害",
+   "battle: 摆出防御姿态",
+   "battle: 飛頭蠻 攻击 造成 29 伤害",
+   "battle: 蛇 攻击 造成 135 伤害",
+   "battle: 你被打倒了……"
+  ],
+  "panel_shot": "/storage/Users/currentUser/WorkBuddy/xyj_all/tools/qa/shots/b_defeat_panel.jpg",
+  "over_shot": "/storage/Users/currentUser/WorkBuddy/xyj_all/tools/qa/shots/b_defeat_over.jpg",
+  "returned_by_enter": true,
+  "after_shot": "/storage/Users/currentUser/WorkBuddy/xyj_all/tools/qa/shots/b_defeat_after.jpg"
+ },
+ "five": {
+  "battles": [
+   {
+    "i": 1,
+    "won": false,
+    "died": true,
+    "back": true,
+    "logs": [
+     "battle: 攻击 妖燈鬼 造成 103 伤害",
+     "battle: 妖燈鬼 攻击 造成 132 伤害",
+     "battle: 你被打倒了……"
+    ]
+   },
+   {
+    "i": 2,
+    "won": true,
+    "died": false,
+    "back": true,
+    "logs": [
+     "battle: 攻击 吸血蝙蝠 造成 96 伤害",
+     "battle: 吸血蝙蝠 被击败",
+     "battle: 战斗胜利！"
+    ]
+   },
+   {
+    "i": 3,
+    "won": false,
+    "died": true,
+    "back": true,
+    "logs": [
+     "battle: 攻击 蛇 造成 94 伤害",
+     "battle: 蛇 攻击 造成 136 伤害",
+     "battle: 你被打倒了……"
+    ]
+   },
+   {
+    "i": 4,
+    "won": false,
+    "died": true,
+    "back": true,
+    "logs": [
+     "battle: 攻击 刀勞鬼 造成 84 伤害",
+     "battle: 刀勞鬼 攻击 造成 186 伤害",
+     "battle: 你被打倒了……"
+    ]
+   },
+   {
+    "i": 5,
+    "won": false,
+    "died": true,
+    "back": true,
+    "logs": [
+     "battle: 攻击 吸血蝙蝠 造成 94 伤害",
+     "battle: 吸血蝙蝠 攻击 造成 125 伤害",
+     "battle: 你被打倒了……"
+    ]
+   }
+  ],
+  "nw_errors": 0,
+  "shot": "/storage/Users/currentUser/WorkBuddy/xyj_all/tools/qa/shots/b_after5.jpg"
+ },
+ "interfere": {
+  "shot": "/storage/Users/currentUser/WorkBuddy/xyj_all/tools/qa/shots/b_interfere.jpg",
+  "logs": [
+   "battle: 攻击 隋軍槍兵 造成 90 伤害",
+   "battle: 隋軍槍兵 攻击 造成 76 伤害",
+   "battle: 虎 攻击 造成 137 伤害"
+  ],
+  "still_works": true
+ },
+ "regress": {
+  "walk": [],
+  "talk": [],
+  "shot": "/storage/Users/currentUser/WorkBuddy/xyj_all/tools/qa/shots/b_after_walk.jpg"
+ }
+}

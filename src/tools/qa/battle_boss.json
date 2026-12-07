@@ -1,0 +1,13 @@
+{
+ "head": "battle: 强敌 程咬金 出现！",
+ "scale": "battle: atk_scale=0.91 (raw_sum=185 budget=168 potions=3)",
+ "bright": [
+  1474,
+  1474
+ ],
+ "hits": [
+  "battle: 攻击 程咬金（会心） 造成 132 伤害",
+  "battle: 程咬金 攻击 造成 146 伤害"
+ ],
+ "ok": true
+}

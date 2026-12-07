@@ -1,0 +1,23 @@
+{
+ "wounded": [
+  "battle: 攻击 蛇 造成 96 伤害",
+  "battle: 蛇 会心一击 造成 201 伤害",
+  "battle: 惡靈 攻击 造成 64 伤害",
+  "battle: 妖燈鬼 攻击 造成 136 伤害"
+ ],
+ "item": [
+  "battle: 使用回复药，体力恢复",
+  "battle: 蛇 攻击 造成 130 伤害",
+  "battle: 你被打倒了……"
+ ],
+ "item_shot": "/storage/Users/currentUser/WorkBuddy/xyj_all/tools/qa/shots/b_item_heal.jpg",
+ "walk": [
+  "mapscene: walk to (720,404)",
+  "mapscene: walk to (720,404)",
+  "mapscene: pos=(720,425) dir=N moving=1 walkTo=1"
+ ],
+ "talk": [
+  "mapscene: talk role=4001 script=4001"
+ ],
+ "talk_shot": "/storage/Users/currentUser/WorkBuddy/xyj_all/tools/qa/shots/b_after_talk.jpg"
+}

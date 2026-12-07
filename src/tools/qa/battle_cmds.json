@@ -1,0 +1,50 @@
+{
+ "item_full": {
+  "cmd": "item_full",
+  "sel": 2,
+  "logs": [
+   "battle: 体力已满，无需用药",
+   "battle: 刀勞鬼 攻击 造成 186 伤害",
+   "battle: 毒蛾 攻击 造成 105 伤害",
+   "battle: 夜叉 攻击 造成 190 伤害",
+   "battle: 你被打倒了……"
+  ],
+  "shot": "/storage/Users/currentUser/WorkBuddy/xyj_all/tools/qa/shots/b_item_full_done.jpg",
+  "target_shot": null
+ },
+ "attack": {
+  "cmd": "attack",
+  "sel": 0,
+  "logs": [],
+  "shot": "/storage/Users/currentUser/WorkBuddy/xyj_all/tools/qa/shots/b_attack_done.jpg",
+  "target_shot": "/storage/Users/currentUser/WorkBuddy/xyj_all/tools/qa/shots/b_attack_target.jpg"
+ },
+ "magic": {
+  "cmd": "magic",
+  "sel": 1,
+  "logs": [],
+  "shot": "/storage/Users/currentUser/WorkBuddy/xyj_all/tools/qa/shots/b_magic_done.jpg",
+  "target_shot": null
+ },
+ "defend": {
+  "cmd": "defend",
+  "sel": 3,
+  "logs": [],
+  "shot": "/storage/Users/currentUser/WorkBuddy/xyj_all/tools/qa/shots/b_defend_done.jpg",
+  "target_shot": null
+ },
+ "item_heal": {
+  "cmd": "item_heal",
+  "sel": 2,
+  "logs": [],
+  "shot": "/storage/Users/currentUser/WorkBuddy/xyj_all/tools/qa/shots/b_item_heal_done.jpg",
+  "target_shot": null
+ },
+ "flee": {
+  "cmd": "flee",
+  "sel": 4,
+  "logs": [],
+  "shot": "/storage/Users/currentUser/WorkBuddy/xyj_all/tools/qa/shots/b_flee_done.jpg",
+  "target_shot": null
+ }
+}

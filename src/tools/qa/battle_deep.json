@@ -1,0 +1,79 @@
+{
+ "prep_attack": {
+  "enemies": 1,
+  "tries": 1
+ },
+ "attack": {
+  "idx": 0,
+  "logs": [
+   "battle: 攻击 毒蜘蛛 造成 96 伤害",
+   "battle: 毒蜘蛛 攻击 造成 113 伤害"
+  ],
+  "shot": "/storage/Users/currentUser/WorkBuddy/xyj_all/tools/qa/shots/b_attack.jpg",
+  "target_shot": "/storage/Users/currentUser/WorkBuddy/xyj_all/tools/qa/shots/b_attack_target.jpg",
+  "enemy_count": 1
+ },
+ "victory_wait": {
+  "logs": [
+   "battle: 攻击 毒蜘蛛（会心） 造成 145 伤害",
+   "battle: 毒蜘蛛 攻击 造成 115 伤害",
+   "battle: 攻击 毒蜘蛛 造成 96 伤害",
+   "battle: 毒蜘蛛 被击败",
+   "battle: 战斗胜利！"
+  ],
+  "shot": "/storage/Users/currentUser/WorkBuddy/xyj_all/tools/qa/shots/b_victory_panel.jpg"
+ },
+ "after_victory": {
+  "logs": [
+   "battle: 毒蜘蛛 攻击 造成 115 伤害",
+   "battle: 攻击 毒蜘蛛 造成 96 伤害",
+   "battle: 毒蜘蛛 被击败",
+   "battle: 战斗胜利！"
+  ],
+  "shot": "/storage/Users/currentUser/WorkBuddy/xyj_all/tools/qa/shots/b_after_victory.jpg"
+ },
+ "magic": {
+  "idx": 1,
+  "logs": [
+   "battle: 奇术命中 妖燈鬼 造成 119 伤害",
+   "battle: 妖燈鬼 攻击 造成 132 伤害"
+  ],
+  "shot": "/storage/Users/currentUser/WorkBuddy/xyj_all/tools/qa/shots/b_magic.jpg",
+  "target_shot": null,
+  "enemy_count": 1,
+  "prep_tries": 1
+ },
+ "item_full": {
+  "idx": 2,
+  "logs": [
+   "battle: 体力已满，无需用药",
+   "battle: 鱷魚 攻击 造成 37 伤害"
+  ],
+  "shot": "/storage/Users/currentUser/WorkBuddy/xyj_all/tools/qa/shots/b_item_full.jpg",
+  "target_shot": null,
+  "enemy_count": 1,
+  "prep_tries": 1
+ },
+ "defend": {
+  "idx": 3,
+  "logs": [
+   "battle: 摆出防御姿态",
+   "battle: 鱷魚 攻击 造成 37 伤害"
+  ],
+  "shot": "/storage/Users/currentUser/WorkBuddy/xyj_all/tools/qa/shots/b_defend.jpg",
+  "target_shot": null,
+  "enemy_count": 1,
+  "prep_tries": 1
+ },
+ "flee": {
+  "idx": 4,
+  "logs": [
+   "battle: 逃跑失败！",
+   "battle: 隋軍步兵 攻击 造成 86 伤害"
+  ],
+  "shot": "/storage/Users/currentUser/WorkBuddy/xyj_all/tools/qa/shots/b_flee.jpg",
+  "target_shot": null,
+  "enemy_count": 1,
+  "prep_tries": 7
+ }
+}

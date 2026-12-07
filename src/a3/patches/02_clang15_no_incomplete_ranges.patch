@@ -1,0 +1,13 @@
+diff --git a/src/role/player_control.cpp b/src/role/player_control.cpp
+index 9cde7b9..0537780 100644
+--- a/src/role/player_control.cpp
++++ b/src/role/player_control.cpp
+@@ -320,7 +320,7 @@ void RoleControl::ControlPlayer()
+                 {
+                     const u16 kind = record.data.category;
+ 
+-                    if (kind < kFirstSkippedKind || std::ranges::find(kDebugKinds, kind) != kDebugKinds.end())
++                    if (kind < kFirstSkippedKind || std::find(kDebugKinds.begin(), kDebugKinds.end(), kind) != kDebugKinds.end())
+                     {
+                         AddItem(owner.party.inventory, id, kDebugItemCount, ItemCountMode::Pending, owner.database);
+                     }

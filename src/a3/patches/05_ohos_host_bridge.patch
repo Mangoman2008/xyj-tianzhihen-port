@@ -1,0 +1,195 @@
+--- orig/src/platform/audio_device.h	2026-12-07 01:17:12.184592813 +0800
++++ new/src/platform/audio_device.h	2026-12-07 01:41:00.700590469 +0800
+@@ -60,6 +60,10 @@
+ 
+     bool OpenOutput();
+     void CloseOutput();
++    // a3 移植（鸿蒙）：应用进后台后系统会把音频设备从进程里收走（OHAudio 流失效），回前台时外壳要求把输出
++    // 重新打开一次。混音器的声音位置不动，只是按同样的格式重建 SDL 音频流；拿不到设备时返回 false，游戏照常跑。
++    // 调用方见 platform/host_hooks.cpp。
++    bool ReopenOutput();
+     // The output held (`paused`) or let go on: every voice stays where it was meanwhile.
+     void Pause(bool paused);
+     std::string Configuration() const;
+--- orig/src/platform/audio_device.cpp	2026-12-07 01:17:12.308586094 +0800
++++ new/src/platform/audio_device.cpp	2026-12-07 01:41:00.700590469 +0800
+@@ -162,6 +162,23 @@
+     }
+ }
+ 
++// a3 移植（鸿蒙）：切后台再回来时声音回不来，是系统接管了音频设备而 SDL 的流没有重连（OHAudio 的流在应用
++// 退到后台后失效）。修法是把输出关掉再按同一份格式打开：声音数据（voice 的 pcm 与位置）不在 SDL 里，重建流
++// 不会丢音乐进度；拿不到设备就返回 false，让外壳在日志里说明并让游戏继续跑（画面与操作不受影响）。
++// 这里不能持有 mutex：SDL 关闭设备要等音频线程退出，而音频线程的 Feed 会去抢这把锁，持锁会互相等死。
++bool AudioDevice::ReopenOutput()
++{
++    this->CloseOutput();
++    const bool opened = this->OpenOutput();
++
++    LogInfo(
++        u8"audio output reopened=%d driver=%s",
++        opened ? 1 : 0,
++        Utf8Bytes(SDL_GetCurrentAudioDriver())
++    );
++    return opened;
++}
++
+ std::string AudioDevice::Configuration() const
+ {
+     return "SDL3 mixer";
+--- orig/src/game/game.h	2026-12-07 01:17:12.452586563 +0800
++++ new/src/game/game.h	2026-12-07 01:41:00.796588906 +0800
+@@ -192,6 +192,11 @@
+         return this->display.State();
+     }
+ 
++    // a3 移植（鸿蒙，见 platform/host_hooks.cpp）：外壳切后台/回前台时调这两条。
++    // 只碰音频设备，不碰游戏状态，所以可以在外壳线程直接调用。
++    bool ReopenAudio();
++    void SetAudioPaused(bool paused);
++
+ private:
+     void Start();
+     Launcher::Choice RunLauncher();
+--- orig/src/game/game.cpp	2026-12-07 01:17:12.580588906 +0800
++++ new/src/game/game.cpp	2026-12-07 01:41:00.796588906 +0800
+@@ -2003,6 +2003,20 @@
+     }
+ }
+ 
++// a3 移植（鸿蒙）：外壳从后台回来时把音频输出关掉再打开（见 AudioDevice::ReopenOutput 与 host_hooks.cpp）。
++// 返回 false 表示这次没拿到设备 —— 游戏继续跑，外壳在日志里说明，玩家最多没声音，不会被卡住。
++bool Game::ReopenAudio()
++{
++    return this->audioDevice.ReopenOutput();
++}
++
++// a3 移植（鸿蒙）：外壳进后台时先停声音，回前台重开设备前也先停一下，免得旧流在被销毁时还在写。
++void Game::SetAudioPaused(bool paused)
++{
++    this->audioDevice.Pause(paused);
++    LogInfo(u8"host: audio paused=%d", paused ? 1 : 0);
++}
++
+ bool Game::PresentBetween()
+ {
+     // The rebuild's map overview and cheat screen are drawn at every refresh in place of the game's screen.
+--- orig/src/app/main.cpp	2026-12-07 01:17:12.680593281 +0800
++++ new/src/app/main.cpp	2026-12-07 01:41:00.828594219 +0800
+@@ -9,6 +9,7 @@
+ #include "core/format.h"
+ #include "core/log.h"
+ #include "game/game.h"
++#include "platform/host_hooks.h"
+ #include "platform/host_settings.h"
+ #include "platform/log_file.h"
+ #include "platform/system_info.h"
+@@ -225,7 +226,11 @@
+         game.host = settings;
+         swd3e::HangWatch watch;
+         game.hangWatch = &watch;
++        // a3 移植（鸿蒙）：把当前游戏挂到 host_hooks 上，ArkTS 外壳才能在切后台/回前台时停声音、重开音频
++        // （见 platform/host_hooks.h）。只在 Run 之前挂、结束立刻摘，外壳线程要么拿到有效指针、要么拿到空。
++        swd3e::AttachHostGame(&game);
+         result = game.Run(commandLine);
++        swd3e::DetachHostGame();
+         SaveWindow(settings, game.WindowState());
+     }
+ 
+--- /dev/null
++++ b/src/platform/host_hooks.h
++#pragma once
++
++// a3 移植（鸿蒙）：ArkTS 外壳 ↔ 正在运行的游戏之间的两根钩子。
++//
++// 为什么需要这个文件：
++//   游戏的 SDL_main 跑在 SDL 自己起的线程里（thirdparty/SDL/src/main/openharmony/SDL_sysmain_runapp.c），
++//   ArkTS 的 UIAbility 生命周期回调在 UI 线程，拿不到 main() 栈上的 Game 对象。而"切后台再回来声音回不来"
++//   这件事只有游戏自己知道该怎么修（重新打开 SDL 音频设备、暂停声音），所以这里把当前 Game 指针挂出来，
++//   外壳那个 napi 模块（entry/src/main/cpp/vkey/vkey_napi.cpp）用 dlsym 在本 .so 里找下面两个 C 符号。
++//
++// 为什么不做成 napi 直接编进 libmain.so：libmain.so 由 SDL 在运行时 dlopen，注册 napi 模块要改 thirdparty/SDL；
++// 这条桥只多两个导出符号，SDL 一行都不用动。
++//
++// 线程：下面两个 C 函数在 ArkTS UI 线程被调用，只碰 AudioDevice（它对混音有锁、对 SDL 流的生命周期自有约定），
++// 不碰 Game 的其它状态；游戏线程同时跑帧和混音是安全的。
++
++namespace swd3e
++{
++
++class Game;
++
++// main() 里 Game 构造好、Run 之前挂上；Run 返回后立刻摘掉。没挂时两个 C 函数都返回 0。
++void AttachHostGame(Game* game);
++void DetachHostGame();
++
++}  // namespace swd3e
++
++// 重新打开音频输出。返回 1 = 已重开，0 = 没有游戏在跑或设备打不开（外壳退回"只写日志"的降级路径）。
++extern "C" int A3OHOS_ReopenAudio();
++
++// 暂停（paused 非 0）/恢复音频输出。返回 1 = 有游戏、命令已发；0 = 没有游戏在跑。
++extern "C" int A3OHOS_PauseAudio(int paused);
+--- /dev/null
++++ b/src/platform/host_hooks.cpp
++#include "platform/host_hooks.h"
++
++#include <atomic>
++
++#include "core/log.h"
++#include "game/game.h"
++
++namespace
++{
++
++// 全工程唯一的可写全局：当前游戏的指针。理由见 host_hooks.h —— 外壳在另一个线程，除了这样一根指针没有别的
++// 途径找到 main() 里的 Game。只在 main() 里挂一次、摘一次，用原子量保证两边的读写不会撕裂。
++std::atomic<swd3e::Game*> g_hostGame{nullptr};
++
++}  // namespace
++
++namespace swd3e
++{
++
++void AttachHostGame(Game* game)
++{
++    g_hostGame.store(game, std::memory_order_release);
++}
++
++void DetachHostGame()
++{
++    g_hostGame.store(nullptr, std::memory_order_release);
++}
++
++}  // namespace swd3e
++
++// a3 移植（鸿蒙）：外壳从后台回来时调用，把 SDL 音频输出关掉再打开（见 AudioDevice::ReopenOutput）。
++extern "C" int A3OHOS_ReopenAudio()
++{
++    swd3e::Game* game = g_hostGame.load(std::memory_order_acquire);
++
++    if (game == nullptr)
++    {
++        swd3e::LogInfo(u8"host: audio reopen ignored (the game is not running)");
++        return 0;
++    }
++
++    const bool opened = game->ReopenAudio();
++    swd3e::LogInfo(u8"host: audio reopen by the shell opened=%d", opened ? 1 : 0);
++    return opened ? 1 : 0;
++}
++
++// a3 移植（鸿蒙）：外壳进后台时先停声音（免得设备被系统收走后还在空转），回前台在重开前也要停一下。
++extern "C" int A3OHOS_PauseAudio(int paused)
++{
++    swd3e::Game* game = g_hostGame.load(std::memory_order_acquire);
++
++    if (game == nullptr)
++    {
++        swd3e::LogInfo(u8"host: audio pause %d ignored (the game is not running)", paused);
++        return 0;
++    }
++
++    game->SetAudioPaused(paused != 0);
++    return 1;
++}

@@ -1,0 +1,127 @@
+diff --git a/src/app/main.cpp b/src/app/main.cpp
+index ec6a89c..9d80383 100644
+--- a/src/app/main.cpp
++++ b/src/app/main.cpp
+@@ -96,7 +96,7 @@ int main(int count, char** arguments)
+     {
+         swd3e::HostSettings loaded = swd3e::LoadHostSettings(settingsFile, programFile, programDirectory);
+ 
+-    #if defined(__OHOS__)
++    #if defined(__OHOS__) || defined(__ANDROID__)
+         if (!loaded.values.paths.dataDir.has_value())
+         {
+             std::error_code candidateError;
+diff --git a/src/game/game.cpp b/src/game/game.cpp
+index 8dc53bb..bb7b44a 100644
+--- a/src/game/game.cpp
++++ b/src/game/game.cpp
+@@ -510,7 +510,7 @@ int Game::Run([[maybe_unused]] std::u8string_view commandLine)
+     // a3 port: the frames between the game frames are drawn at the render scale on every refresh, which on the
+     // HarmonyOS devices costs more than the game frames themselves; the original had no between frames at all, so
+     // the default there is off ([display] smooth_motion = true turns it back on).
+-#if defined(__OHOS__)
++#if defined(__OHOS__) || defined(__ANDROID__)
+     constexpr bool kSmoothMotionDefault = false;
+ #else
+     constexpr bool kSmoothMotionDefault = true;
+@@ -522,7 +522,7 @@ int Game::Run([[maybe_unused]] std::u8string_view commandLine)
+     this->renderScaleSetting = renderScale.automatic ? Game::AutoRenderScale : static_cast<int>(renderScale.factor);
+     this->wideMap = shown.wideMap.value_or(true);
+ 
+-#if defined(__OHOS__)
++#if defined(__OHOS__) || defined(__ANDROID__)
+     // a3 port: the map drawn between the game frames (smooth_motion) at this many times 640x480 is painted and
+     // uploaded again on every refresh; the settings file of an installation may ask for more than the devices
+     // keep up with, so it is held to what the port runs here (the game frames cost about 3 ms at scale 1).
+@@ -774,6 +774,12 @@ void Game::LoopFrame()
+     {
+         if (this->state.GameFlag(GameState::TextBox))
+         {
++#if defined(__ANDROID__)
++            // a3 port: the Android build has its own SoftKeyboard and never asks the platform for a text input
++            // method. SDL_StartTextInput makes the Java side show the system IME, and the HarmonyOS compatibility
++            // layer resizes/moves the window for it (the game is pushed down). SDL_EVENT_TEXT_INPUT is pushed
++            // directly by nativeSendText instead and still reaches Game::TypeText.
++#else
+             const bool started = SDL_StartTextInput(this->display.Window());
+ 
+             // a3 port: on OpenHarmony the system input method is attached only while SDL's screen keyboard is
+@@ -783,6 +789,7 @@ void Game::LoopFrame()
+                 started ? 1 : 0,
+                 SDL_ScreenKeyboardShown(this->display.Window()) ? 1 : 0
+             );
++#endif
+         }
+         else
+         {
+@@ -2970,6 +2977,17 @@ void Game::HandleEvent(const SDL_Event& event)
+ 
+     this->inputDevice.HandleEvent(event);
+ 
++    // a3 port: the shell's ability callbacks are not delivered on every device (on this phone onWindowStageCreate
++    // never runs at all), so the audio output is reopened from the window's own focus instead: going to the
++    // background takes the device away from the game and it comes back silent.
++    if (event.type == SDL_EVENT_WINDOW_FOCUS_GAINED)
++    {
++        LogWarning(
++            u8"window focus gained: audio reopened=%d",
++            this->audioDevice.ReopenOutput() ? 1 : 0
++        );
++    }
++
+     if (event.type == SDL_EVENT_KEY_UP && event.key.key == SDLK_ESCAPE && (this->systemFlags & Game::VideoPlaying) != 0)
+     {
+         this->StopVideo();
+diff --git a/src/platform/file_system.cpp b/src/platform/file_system.cpp
+index 67a3fd6..3721b39 100644
+--- a/src/platform/file_system.cpp
++++ b/src/platform/file_system.cpp
+@@ -6,8 +6,8 @@
+ 
+ #include "core/format.h"
+ 
+-#if defined(__OHOS__)
+-// a3 port: ProgramDirectory() gives the app's files directory on HarmonyOS.
++#if defined(__OHOS__) || defined(__ANDROID__)
++// a3 port: ProgramDirectory() gives the app's files directory on HarmonyOS / Android.
+ #include "platform/log_file.h"
+ #endif
+ 
+@@ -47,7 +47,7 @@ bool ReadSharedFile(const std::u8string& path, std::vector<u8>& bytes)
+ 
+ std::u8string AssetDirectory()
+ {
+-#if defined(__OHOS__)
++#if defined(__OHOS__) || defined(__ANDROID__)
+     // a3 port: SDL_GetBasePath() is "assets://" on HarmonyOS, a rawfile URI that no file call can open, so every
+     // resource read (font.bin, the launcher pictures, the .dlg templates) failed there. The assets are installed
+     // beside the game data instead, under the app's files directory: files/asset/. A trailing separator is added,
+diff --git a/src/platform/log_file.cpp b/src/platform/log_file.cpp
+index 6a6ea13..ac016ff 100644
+--- a/src/platform/log_file.cpp
++++ b/src/platform/log_file.cpp
+@@ -13,6 +13,9 @@
+ #if defined(__OHOS__)
+ // a3 port: the HarmonyOS SDK's ability runtime, for the application's files directory.
+ #include <AbilityKit/ability_runtime/application_context.h>
++#elif defined(__ANDROID__)
++// a3 port: SDL3 的 Android 后端已经缓存了 Context.getFilesDir()。
++#include <SDL3/SDL_system.h>
+ #endif
+ 
+ #include "core/log.h"
+@@ -126,6 +129,14 @@ std::filesystem::path ProgramDirectory()
+     {
+         return std::filesystem::path(buffer);
+     }
++#elif defined(__ANDROID__)
++    // a3 port: on Android SDL_GetBasePath() is the directory of the native libraries (read-only, inside the APK
++    // install), so settings, logs and the game data all go under the app's private files directory
++    // (/data/user/0/<package>/files), which SDL caches from Context.getFilesDir().
++    if (const char* files = SDL_GetAndroidInternalStoragePath(); files != nullptr)
++    {
++        return std::filesystem::path(files);
++    }
+ #endif
+ 
+     const char* base = SDL_GetBasePath();

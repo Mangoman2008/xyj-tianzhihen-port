@@ -1,0 +1,154 @@
+[
+ {
+  "want": "N",
+  "dir_log": "S",
+  "pos": [
+   784.0,
+   304.0
+  ],
+  "walk_blocked": false,
+  "shot": "/storage/Users/currentUser/WorkBuddy/xyj_all/tools/qa/shots/dir_N.jpg",
+  "crop": "/storage/Users/currentUser/WorkBuddy/xyj_all/tools/qa/shots/char_N.jpg",
+  "log_tail": [
+   "mapscene: map loaded id=16 (chunk bg) 1280x960 grid=(49.0,19.0) pos=(784,304)",
+   "mapscene: pos=(784,304) dir=S moving=0 walkTo=0",
+   "mapscene: pos=(784,304) dir=S moving=0 walkTo=0",
+   "mapscene: pos=(784,304) dir=S moving=0 walkTo=0",
+   "mapscene: pos=(784,304) dir=S moving=0 walkTo=0",
+   "mapscene: pos=(784,304) dir=S moving=0 walkTo=0"
+  ]
+ },
+ {
+  "want": "S",
+  "dir_log": "S",
+  "pos": [
+   784.0,
+   329.0
+  ],
+  "walk_blocked": false,
+  "shot": "/storage/Users/currentUser/WorkBuddy/xyj_all/tools/qa/shots/dir_S.jpg",
+  "crop": "/storage/Users/currentUser/WorkBuddy/xyj_all/tools/qa/shots/char_S.jpg",
+  "log_tail": [
+   "mapscene: pos=(784,304) dir=S moving=0 walkTo=0",
+   "mapscene: pos=(784,304) dir=S moving=0 walkTo=0",
+   "mapscene: pos=(784,304) dir=S moving=0 walkTo=0",
+   "mapscene: walk to (784,329)",
+   "mapscene: walk to (784,329)",
+   "mapscene: pos=(784,329) dir=S moving=0 walkTo=0"
+  ]
+ },
+ {
+  "want": "E",
+  "dir_log": "E",
+  "pos": [
+   799.0,
+   329.0
+  ],
+  "walk_blocked": false,
+  "shot": "/storage/Users/currentUser/WorkBuddy/xyj_all/tools/qa/shots/dir_E.jpg",
+  "crop": "/storage/Users/currentUser/WorkBuddy/xyj_all/tools/qa/shots/char_E.jpg",
+  "log_tail": [
+   "mapscene: pos=(784,329) dir=S moving=0 walkTo=0",
+   "mapscene: pos=(784,329) dir=S moving=0 walkTo=0",
+   "mapscene: pos=(784,329) dir=S moving=0 walkTo=0",
+   "mapscene: walk to (809,329)",
+   "mapscene: walk to (809,329)",
+   "mapscene: pos=(799,329) dir=E moving=1 walkTo=1"
+  ]
+ },
+ {
+  "want": "W",
+  "dir_log": "E",
+  "pos": [
+   809.0,
+   329.0
+  ],
+  "walk_blocked": false,
+  "shot": "/storage/Users/currentUser/WorkBuddy/xyj_all/tools/qa/shots/dir_W.jpg",
+  "crop": "/storage/Users/currentUser/WorkBuddy/xyj_all/tools/qa/shots/char_W.jpg",
+  "log_tail": [
+   "mapscene: pos=(809,329) dir=E moving=0 walkTo=0",
+   "mapscene: pos=(809,329) dir=E moving=0 walkTo=0",
+   "mapscene: pos=(809,329) dir=E moving=0 walkTo=0",
+   "mapscene: pos=(809,329) dir=E moving=0 walkTo=0",
+   "mapscene: walk to (784,329)",
+   "mapscene: walk to (784,329)"
+  ]
+ },
+ {
+  "want": "NE",
+  "dir_log": "NE",
+  "pos": [
+   789.0,
+   323.0
+  ],
+  "walk_blocked": false,
+  "shot": "/storage/Users/currentUser/WorkBuddy/xyj_all/tools/qa/shots/dir_NE.jpg",
+  "crop": "/storage/Users/currentUser/WorkBuddy/xyj_all/tools/qa/shots/char_NE.jpg",
+  "log_tail": [
+   "mapscene: pos=(784,329) dir=W moving=0 walkTo=0",
+   "mapscene: pos=(784,329) dir=W moving=0 walkTo=0",
+   "mapscene: pos=(784,329) dir=W moving=0 walkTo=0",
+   "mapscene: walk to (801,311)",
+   "mapscene: walk to (801,311)",
+   "mapscene: pos=(789,323) dir=NE moving=1 walkTo=1"
+  ]
+ },
+ {
+  "want": "SW",
+  "dir_log": "SW",
+  "pos": [
+   784.0,
+   329.0
+  ],
+  "walk_blocked": false,
+  "shot": "/storage/Users/currentUser/WorkBuddy/xyj_all/tools/qa/shots/dir_SW.jpg",
+  "crop": "/storage/Users/currentUser/WorkBuddy/xyj_all/tools/qa/shots/char_SW.jpg",
+  "log_tail": [
+   "mapscene: pos=(801,311) dir=NE moving=0 walkTo=0",
+   "mapscene: pos=(801,311) dir=NE moving=0 walkTo=0",
+   "mapscene: pos=(801,311) dir=NE moving=0 walkTo=0",
+   "mapscene: walk to (784,329)",
+   "mapscene: walk to (784,329)",
+   "mapscene: pos=(784,329) dir=SW moving=0 walkTo=0"
+  ]
+ },
+ {
+  "want": "NW",
+  "dir_log": "SW",
+  "pos": [
+   784.0,
+   329.0
+  ],
+  "walk_blocked": false,
+  "shot": "/storage/Users/currentUser/WorkBuddy/xyj_all/tools/qa/shots/dir_NW.jpg",
+  "crop": "/storage/Users/currentUser/WorkBuddy/xyj_all/tools/qa/shots/char_NW.jpg",
+  "log_tail": [
+   "mapscene: pos=(784,329) dir=SW moving=0 walkTo=0",
+   "mapscene: pos=(784,329) dir=SW moving=0 walkTo=0",
+   "mapscene: pos=(784,329) dir=SW moving=0 walkTo=0",
+   "mapscene: pos=(784,329) dir=SW moving=0 walkTo=0",
+   "mapscene: walk to (767,311)",
+   "mapscene: walk to (767,311)"
+  ]
+ },
+ {
+  "want": "SE",
+  "dir_log": "NW",
+  "pos": [
+   767.0,
+   311.0
+  ],
+  "walk_blocked": false,
+  "shot": "/storage/Users/currentUser/WorkBuddy/xyj_all/tools/qa/shots/dir_SE.jpg",
+  "crop": "/storage/Users/currentUser/WorkBuddy/xyj_all/tools/qa/shots/char_SE.jpg",
+  "log_tail": [
+   "mapscene: pos=(767,311) dir=NW moving=0 walkTo=0",
+   "mapscene: pos=(767,311) dir=NW moving=0 walkTo=0",
+   "mapscene: pos=(767,311) dir=NW moving=0 walkTo=0",
+   "mapscene: pos=(767,311) dir=NW moving=0 walkTo=0",
+   "mapscene: walk to (784,329)",
+   "mapscene: walk to (784,329)"
+  ]
+ }
+]

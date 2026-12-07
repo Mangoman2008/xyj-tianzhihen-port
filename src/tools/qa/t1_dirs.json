@@ -1,0 +1,122 @@
+[
+ {
+  "want": "N",
+  "dir": "N",
+  "pos": [
+   720.0,
+   437.0
+  ],
+  "shot": "/storage/Users/currentUser/WorkBuddy/xyj_all/tools/qa/shots/t1_N.jpg",
+  "crop": "/storage/Users/currentUser/WorkBuddy/xyj_all/tools/qa/shots/t1_N_char.jpg",
+  "logs": [
+   "mapscene: walk to (720,437)",
+   "mapscene: walk to (720,437)"
+  ],
+  "elapsed": 10.0
+ },
+ {
+  "want": "S",
+  "dir": "S",
+  "pos": [
+   720.0,
+   464.0
+  ],
+  "shot": "/storage/Users/currentUser/WorkBuddy/xyj_all/tools/qa/shots/t1_S.jpg",
+  "crop": "/storage/Users/currentUser/WorkBuddy/xyj_all/tools/qa/shots/t1_S_char.jpg",
+  "logs": [
+   "mapscene: walk to (720,464)",
+   "mapscene: walk to (720,464)"
+  ],
+  "elapsed": 6.6
+ },
+ {
+  "want": "E",
+  "dir": "E",
+  "pos": [
+   748.0,
+   464.0
+  ],
+  "shot": "/storage/Users/currentUser/WorkBuddy/xyj_all/tools/qa/shots/t1_E.jpg",
+  "crop": "/storage/Users/currentUser/WorkBuddy/xyj_all/tools/qa/shots/t1_E_char.jpg",
+  "logs": [
+   "mapscene: walk to (748,464)",
+   "mapscene: walk to (748,464)"
+  ],
+  "elapsed": 6.6
+ },
+ {
+  "want": "W",
+  "dir": "W",
+  "pos": [
+   720.0,
+   464.0
+  ],
+  "shot": "/storage/Users/currentUser/WorkBuddy/xyj_all/tools/qa/shots/t1_W.jpg",
+  "crop": "/storage/Users/currentUser/WorkBuddy/xyj_all/tools/qa/shots/t1_W_char.jpg",
+  "logs": [
+   "mapscene: walk to (720,464)",
+   "mapscene: walk to (720,464)"
+  ],
+  "elapsed": 6.6
+ },
+ {
+  "want": "NE",
+  "dir": "NE",
+  "pos": [
+   740.0,
+   444.0
+  ],
+  "shot": "/storage/Users/currentUser/WorkBuddy/xyj_all/tools/qa/shots/t1_NE.jpg",
+  "crop": "/storage/Users/currentUser/WorkBuddy/xyj_all/tools/qa/shots/t1_NE_char.jpg",
+  "logs": [
+   "mapscene: walk to (740,444)",
+   "mapscene: walk to (740,444)"
+  ],
+  "elapsed": 6.5
+ },
+ {
+  "want": "SW",
+  "dir": "SW",
+  "pos": [
+   720.0,
+   464.0
+  ],
+  "shot": "/storage/Users/currentUser/WorkBuddy/xyj_all/tools/qa/shots/t1_SW.jpg",
+  "crop": "/storage/Users/currentUser/WorkBuddy/xyj_all/tools/qa/shots/t1_SW_char.jpg",
+  "logs": [
+   "mapscene: walk to (720,464)",
+   "mapscene: walk to (720,464)"
+  ],
+  "elapsed": 6.5
+ },
+ {
+  "want": "NW",
+  "dir": "NW",
+  "pos": [
+   700.0,
+   444.0
+  ],
+  "shot": "/storage/Users/currentUser/WorkBuddy/xyj_all/tools/qa/shots/t1_NW.jpg",
+  "crop": "/storage/Users/currentUser/WorkBuddy/xyj_all/tools/qa/shots/t1_NW_char.jpg",
+  "logs": [
+   "mapscene: walk to (700,444)",
+   "mapscene: walk to (700,444)"
+  ],
+  "elapsed": 6.6
+ },
+ {
+  "want": "SE",
+  "dir": "SE",
+  "pos": [
+   720.0,
+   464.0
+  ],
+  "shot": "/storage/Users/currentUser/WorkBuddy/xyj_all/tools/qa/shots/t1_SE.jpg",
+  "crop": "/storage/Users/currentUser/WorkBuddy/xyj_all/tools/qa/shots/t1_SE_char.jpg",
+  "logs": [
+   "mapscene: walk to (720,464)",
+   "mapscene: walk to (720,464)"
+  ],
+  "elapsed": 6.7
+ }
+]

@@ -1,0 +1,117 @@
+{
+ "north16": {
+  "seq": [
+   [
+    320.0,
+    131.0,
+    "N"
+   ],
+   [
+    320.0,
+    16.0,
+    "N"
+   ],
+   [
+    320.0,
+    16.0,
+    "N"
+   ]
+  ],
+  "shot": "/storage/Users/currentUser/WorkBuddy/xyj_all/tools/qa/shots/t3d_north16.jpg",
+  "reached": false,
+  "logs": [
+   "mapscene: walk to (320,8)",
+   "mapscene: walk to (320,8)",
+   "mapscene: walk blocked at (320,16)",
+   "mapscene: walk to (320,8)",
+   "mapscene: walk to (320,8)",
+   "mapscene: walk blocked at (320,16)"
+  ]
+ },
+ "switches": [
+  {
+   "browse": [
+    "mapscene: browse -> map 18"
+   ],
+   "chunk": [
+    "mapscene: chunk map=18 40x30 cells -> 640x480 px, tiles=614912 drawn=1200 blocked=452"
+   ],
+   "nw": []
+  },
+  {
+   "browse": [
+    "mapscene: browse -> map 20"
+   ],
+   "chunk": [
+    "mapscene: chunk map=20 40x30 cells -> 640x480 px, tiles=614912 drawn=1200 blocked=362"
+   ],
+   "nw": []
+  },
+  {
+   "browse": [
+    "mapscene: browse -> map 22"
+   ],
+   "chunk": [
+    "mapscene: chunk map=22 40x30 cells -> 640x480 px, tiles=614912 drawn=1200 blocked=413"
+   ],
+   "nw": []
+  },
+  {
+   "browse": [
+    "mapscene: browse -> map 24"
+   ],
+   "chunk": [
+    "mapscene: chunk map=24 80x30 cells -> 1280x480 px, tiles=1229312 drawn=2400 blocked=384"
+   ],
+   "nw": []
+  },
+  {
+   "browse": [
+    "mapscene: browse -> map 26"
+   ],
+   "chunk": [
+    "mapscene: chunk map=26 90x37 cells -> 1440x592 px, tiles=1705472 drawn=3330 blocked=544"
+   ],
+   "nw": []
+  }
+ ],
+ "after5": {
+  "shot": "/storage/Users/currentUser/WorkBuddy/xyj_all/tools/qa/shots/t6_after5.jpg",
+  "brightness": 48.1
+ },
+ "menu": {
+  "logs": [
+   "mapscene: menu open",
+   "mapscene: menu close (esc)"
+  ],
+  "open": "/storage/Users/currentUser/WorkBuddy/xyj_all/tools/qa/shots/t6_menu_open.jpg",
+  "close": "/storage/Users/currentUser/WorkBuddy/xyj_all/tools/qa/shots/t6_menu_close.jpg",
+  "open_b": 18.1,
+  "close_b": 28.3
+ },
+ "close": {
+  "click": [
+   2768,
+   112
+  ],
+  "alive": false,
+  "ps": "20020277      19348      1 0 10:47:58 ?     00:00:00 bash -c cd /storage/Users/currentUser/WorkBuddy/xyj_all/tools/qa && nohup bash -c 'hdc -t 127.0.0.1:37919 shell \"hilog -T APP\" > logs/live.log 2>&1",
+  "shot": "/storage/Users/currentUser/WorkBuddy/xyj_all/tools/qa/shots/t6_closed.jpg"
+ },
+ "reopen": {
+  "shot": "/storage/Users/currentUser/WorkBuddy/xyj_all/tools/qa/shots/t6_reopen.jpg",
+  "brightness": 48.1,
+  "logs": [
+   "mapscene: chunk map=8 80x30 cells -> 1280x480 px, tiles=1229312 drawn=2400 blocked=386",
+   "mapscene: map loaded id=8 (chunk bg) 1280x480 grid=(40.0,15.0) pos=(640,240)",
+   "mapscene: chunk map=26 90x37 cells -> 1440x592 px, tiles=1705472 drawn=3330 blocked=544",
+   "mapscene: map loaded id=26 (chunk bg) 1440x592 grid=(20.0,20.0) pos=(320,320)",
+   "mapscene: chinese font loaded 6144x288 glyphs=2950",
+   "mapscene: ready map= (1440x592) charPos=(320,320)"
+  ]
+ },
+ "nativewindow": [
+  0,
+  []
+ ]
+}

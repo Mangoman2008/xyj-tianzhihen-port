@@ -1,0 +1,198 @@
+{
+ "map": 16,
+ "name": "月河村",
+ "grid": [
+  80,
+  60
+ ],
+ "npc_expected": 18,
+ "ok": {
+  "背景": true,
+  "NPC数": true,
+  "对话": true,
+  "朝向": false,
+  "碰撞": true,
+  "边界": true,
+  "出口": null
+ },
+ "fail": [
+  "朝向错: ['NW']"
+ ],
+ "logs": {
+  "chunk": "mapscene: chunk map=16 80x60 cells -> 1280x960 px, tiles=3232768 drawn=4800 blocked=895",
+  "npc": "mapscene: npc map=16 drawn=16 skipped=2 (立绘/大图)",
+  "font": "mapscene: chinese font loaded 6144x384 glyphs=3857",
+  "loaded": "mapscene: map loaded id=16 (chunk bg) 1280x960 grid=(36.0,8.0) pos=(576,128)"
+ },
+ "shots": {
+  "bg": "/storage/Users/currentUser/WorkBuddy/xyj_all/tools/qa/shots/m16_bg.jpg"
+ },
+ "notes": [
+  "有 4 个出口，本轮未点（加 --exit 才测）"
+ ],
+ "spawn": [
+  36,
+  8,
+  "npc(36,6)"
+ ],
+ "chunk": {
+  "w": 80,
+  "h": 60,
+  "px_w": 1280,
+  "px_h": 960,
+  "blocked": 895
+ },
+ "npc": {
+  "drawn": 16,
+  "skipped": 2
+ },
+ "map_px": [
+  1280,
+  960
+ ],
+ "loaded_grid": [
+  36.0,
+  8.0
+ ],
+ "bg_brightness": 128.5,
+ "talk": {
+  "ok": true,
+  "role": 4008,
+  "logs": [
+   "mapscene: talk(click) role=4008 script=4008 lines=13",
+   "mapscene: talk(click) role=4008 script=4008 lines=13"
+  ],
+  "dlg_draw": [],
+  "space_ok": false,
+  "how": "click",
+  "shot": "/storage/Users/currentUser/WorkBuddy/xyj_all/tools/qa/shots/m16_talk.jpg"
+ },
+ "char_screen": [
+  640.0,
+  256.0
+ ],
+ "dirs": {
+  "N": {
+   "dir": "N",
+   "pos": [
+    686.0,
+    96.0
+   ],
+   "anchor": [
+    "mapscene: touch down anchor=(640,191)"
+   ],
+   "walk": [
+    "mapscene: walk to (686,96)"
+   ],
+   "shot": "/storage/Users/currentUser/WorkBuddy/xyj_all/tools/qa/shots/m16_N.jpg",
+   "crop": "/storage/Users/currentUser/WorkBuddy/xyj_all/tools/qa/shots/m16_N_char.jpg"
+  },
+  "S": {
+   "dir": "S",
+   "pos": [
+    686.0,
+    128.0
+   ],
+   "anchor": [
+    "mapscene: touch down anchor=(640,257)"
+   ],
+   "walk": [
+    "mapscene: walk to (686,128)"
+   ],
+   "shot": "/storage/Users/currentUser/WorkBuddy/xyj_all/tools/qa/shots/m16_S.jpg",
+   "crop": "/storage/Users/currentUser/WorkBuddy/xyj_all/tools/qa/shots/m16_S_char.jpg"
+  },
+  "E": {
+   "dir": "E",
+   "pos": [
+    688.0,
+    128.0
+   ],
+   "anchor": [
+    "mapscene: touch down anchor=(705,256)"
+   ],
+   "walk": [
+    "mapscene: walk to (718,128)"
+   ],
+   "shot": "/storage/Users/currentUser/WorkBuddy/xyj_all/tools/qa/shots/m16_E.jpg",
+   "crop": "/storage/Users/currentUser/WorkBuddy/xyj_all/tools/qa/shots/m16_E_char.jpg"
+  },
+  "W": {
+   "dir": "W",
+   "pos": [
+    655.0,
+    128.0
+   ],
+   "anchor": [
+    "mapscene: touch down anchor=(575,256)"
+   ],
+   "walk": [
+    "mapscene: walk to (655,128)"
+   ],
+   "shot": "/storage/Users/currentUser/WorkBuddy/xyj_all/tools/qa/shots/m16_W.jpg",
+   "crop": "/storage/Users/currentUser/WorkBuddy/xyj_all/tools/qa/shots/m16_W_char.jpg"
+  },
+  "NE": {
+   "dir": "NE",
+   "pos": [
+    688.0,
+    96.0
+   ],
+   "anchor": [
+    "mapscene: touch down anchor=(705,191)"
+   ],
+   "walk": [
+    "mapscene: walk to (688,96)"
+   ]
+  },
+  "SW": {
+   "dir": "SW",
+   "pos": [
+    655.0,
+    128.0
+   ],
+   "anchor": [
+    "mapscene: touch down anchor=(575,257)"
+   ],
+   "walk": [
+    "mapscene: walk to (655,128)"
+   ]
+  },
+  "NW": {
+   "dir": "N",
+   "pos": [
+    623.0,
+    96.0
+   ],
+   "anchor": [
+    "mapscene: touch down anchor=(575,191)"
+   ],
+   "walk": [
+    "mapscene: walk to (623,96)"
+   ]
+  },
+  "SE": {
+   "dir": "SE",
+   "pos": [
+    655.0,
+    128.0
+   ],
+   "anchor": [
+    "mapscene: touch down anchor=(705,257)"
+   ],
+   "walk": [
+    "mapscene: walk to (655,128)"
+   ]
+  }
+ },
+ "dir_skipped": [],
+ "dir_diff": {
+  "N_S": 63.32,
+  "E_W": 37.52
+ },
+ "blocked_logs": [
+  "mapscene: walk blocked at (688,128)"
+ ],
+ "exit_count": 4,
+ "conclusion": "失败"
+}

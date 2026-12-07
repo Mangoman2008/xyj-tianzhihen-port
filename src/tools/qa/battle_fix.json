@@ -1,0 +1,38 @@
+{
+ "alpha": {
+  "before": 2014,
+  "after": 2014,
+  "ratio": 1.0,
+  "pass": true,
+  "shot_enter": "/storage/Users/currentUser/WorkBuddy/xyj_all/tools/qa/shots/b6_enter.jpg",
+  "shot_after": "/storage/Users/currentUser/WorkBuddy/xyj_all/tools/qa/shots/b6_after_attack.jpg"
+ },
+ "defense": {
+  "cmd": "battle: 摆出防御姿态（本回合伤害减半）",
+  "enemy": "battle: 蝠精妖 攻击（被挡下大半） 造成 164 伤害",
+  "blocked": true,
+  "normal_dmg": 249,
+  "def_dmg": 164,
+  "engine_reduce": [
+   246,
+   164
+  ],
+  "pass": true
+ },
+ "potion": {
+  "uses": [
+   "battle: 使用羅勒草 回复生命 300（剩 3 个）",
+   "battle: 使用羅勒草 回复生命 300（剩 2 个）",
+   "battle: 使用羅勒草 回复生命 300（剩 1 个）"
+  ],
+  "left": [
+   3,
+   2,
+   1
+  ],
+  "consumed": true,
+  "pass": true
+ },
+ "end_shot": "/storage/Users/currentUser/WorkBuddy/xyj_all/tools/qa/shots/b6_end.jpg",
+ "ok": true
+}

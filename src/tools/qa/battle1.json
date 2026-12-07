@@ -1,0 +1,15 @@
+{
+ "enter": {
+  "shot": "/storage/Users/currentUser/WorkBuddy/xyj_all/tools/qa/shots/b_enter.jpg",
+  "logs": [
+   "mapscene: mouse down anchor=(640,360)",
+   "mapscene: touch down anchor=(640,360)",
+   "mapscene: walk to (720,464)",
+   "mapscene: walk to (720,464)",
+   "mapscene: touch up",
+   "mapscene: pos=(720,464) dir=S moving=0 walkTo=0",
+   "battle: 遭遇 3 只敌人！",
+   "battle: start enemies=3 boss=0 (real stats)"
+  ]
+ }
+}

@@ -1,0 +1,55 @@
+diff --git a/src/app/main.cpp b/src/app/main.cpp
+index 87b9630..a9b2ef1 100644
+--- a/src/app/main.cpp
++++ b/src/app/main.cpp
+@@ -87,7 +87,40 @@ int main(int count, char** arguments)
+     const std::filesystem::path programDirectory = swd3e::ProgramDirectory();
+     const std::filesystem::path settingsFile = programDirectory / swd3e::HostSettings::UserFile;
+     const std::filesystem::path programFile = programDirectory / swd3e::HostSettings::ProgramFile;
+-    swd3e::HostSettings settings = swd3e::LoadHostSettings(settingsFile, programFile, programDirectory);
++
++    // a3 port: on HarmonyOS there is no swd3r.toml beside the executable to edit, and the game data is installed
++    // under the app's files directory. When the settings file leaves data_dir unset, use that layout; an explicit
++    // data_dir in swd3r.toml still wins.
++    const auto loadSettings = [&]()
++    {
++        swd3e::HostSettings loaded = swd3e::LoadHostSettings(settingsFile, programFile, programDirectory);
++
++    #if defined(__OHOS__)
++        if (!loaded.values.paths.dataDir.has_value())
++        {
++            std::error_code candidateError;
++            const std::filesystem::path candidate =
++                programDirectory / "game" / "MAINDIR" / "swd3e";
++
++            if (std::filesystem::exists(candidate / "MAPS.dat", candidateError))
++            {
++                loaded.values.paths.dataDir = candidate.string();
++            }
++        }
++
++        // a3 port: the launcher needs asset/launcher (extracted from swd3e.exe) which is not shipped in the HAP,
++        // so without a user swd3r.toml skip it and go straight to the title. Writing [game] launcher = true in
++        // swd3r.toml still shows it once those assets are packaged.
++        if (!loaded.found)
++        {
++            loaded.values.game.launcher = false;
++        }
++    #endif
++
++        return loaded;
++    };
++
++    swd3e::HostSettings settings = loadSettings();
+     std::filesystem::path logDirectory = programDirectory / "logs";
+     std::u8string logPrefix = program;
+     std::u8string logExtension = u8".log";
+@@ -126,7 +159,7 @@ int main(int count, char** arguments)
+     if (!settings.programHasGame)
+     {
+         swd3e::Config::ImportEnvFile(directory, settings.programFile);
+-        settings = swd3e::LoadHostSettings(settingsFile, programFile, programDirectory);
++        settings = loadSettings();
+     }
+ 
+     const int version = SDL_GetVersion();

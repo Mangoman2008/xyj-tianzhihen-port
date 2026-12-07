@@ -1,0 +1,15 @@
+{
+ "enemies": 3,
+ "atk_scale": 0.64,
+ "hits": [
+  9,
+  9,
+  57
+ ],
+ "total": 75,
+ "budget": 140,
+ "limit": 168,
+ "ok": true,
+ "start_log": "battle: 遭遇 3 只敌人！",
+ "scale_log": "battle: atk_scale=0.64 (raw_sum=218 budget=140 potions=3)"
+}

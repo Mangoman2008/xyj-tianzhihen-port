@@ -1,0 +1,46 @@
+{
+ "north": {
+  "seq": [
+   [
+    640.0,
+    84.0,
+    "N"
+   ],
+   [
+    640.0,
+    16.0,
+    "N"
+   ],
+   [
+    640.0,
+    16.0,
+    "N"
+   ]
+  ],
+  "shot": "/storage/Users/currentUser/WorkBuddy/xyj_all/tools/qa/shots/t3c_north.jpg",
+  "reached": false,
+  "logs": [
+   "mapscene: walk to (640,8)",
+   "mapscene: walk to (640,8)",
+   "mapscene: walk blocked at (640,16)",
+   "mapscene: walk to (640,8)",
+   "mapscene: walk to (640,8)",
+   "mapscene: walk blocked at (640,16)"
+  ]
+ },
+ "m8_10": {
+  "ok": true,
+  "logs": [
+   "mapscene: trigger map=8 grid=(78.0,17.1) -> map 10 grid=(49.5,22.5)",
+   "mapscene: chunk map=10 99x45 cells -> 1584x720 px, tiles=2281472 drawn=4455 blocked=722",
+   "mapscene: map loaded id=10 (chunk bg) 1584x720 grid=(49.5,22.5) pos=(792,360)"
+  ],
+  "seq": [
+   [
+    929.0,
+    347.0
+   ]
+  ],
+  "shot": "/storage/Users/currentUser/WorkBuddy/xyj_all/tools/qa/shots/t4a_m10.jpg"
+ }
+}

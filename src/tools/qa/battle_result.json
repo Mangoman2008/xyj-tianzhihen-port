@@ -1,0 +1,12 @@
+{
+ "end": "battle: 战斗胜利！",
+ "attacks": 9,
+ "panel_bright": 3424,
+ "name_bright": 1474,
+ "ratio": 2.323,
+ "ok": true,
+ "shots": [
+  "/storage/Users/currentUser/WorkBuddy/xyj_all/tools/qa/shots/b8_enter.jpg",
+  "/storage/Users/currentUser/WorkBuddy/xyj_all/tools/qa/shots/b8_result.jpg"
+ ]
+}
